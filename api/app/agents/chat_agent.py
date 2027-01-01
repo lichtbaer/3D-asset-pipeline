@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 from pydantic_ai import Agent
 
 from app.agents.base import get_model
+from app.core.config import settings
 
 
 class ChatMessage(BaseModel):
@@ -56,7 +57,7 @@ def get_chat_agent() -> Agent[dict[str, Any], ChatResponse]:
     global _CHAT_AGENT
     if _CHAT_AGENT is None:
         _CHAT_AGENT = Agent(
-            model=get_model(),
+            model=get_model(settings.AGENT_MODEL_CHAT),
             output_type=ChatResponse,
             system_prompt="""
 Du bist ein kreativer und technischer Assistent für eine 3D-Asset-Pipeline.

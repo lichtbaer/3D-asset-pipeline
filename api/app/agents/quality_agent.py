@@ -4,6 +4,7 @@ from pydantic_ai import Agent
 
 from app.agents.base import get_model
 from app.agents.models import QualityAssessment
+from app.core.config import settings
 
 _QUALITY_AGENT: Agent[None, QualityAssessment] | None = None
 
@@ -13,7 +14,7 @@ def get_quality_agent() -> Agent[None, QualityAssessment]:
     global _QUALITY_AGENT
     if _QUALITY_AGENT is None:
         _QUALITY_AGENT = Agent(
-            model=get_model(),
+            model=get_model(settings.AGENT_MODEL_QUALITY),
             output_type=QualityAssessment,
             system_prompt="""
 Du bewertest die Qualität von AI-generierten 3D-Meshes für eine Charakter-Pipeline.
