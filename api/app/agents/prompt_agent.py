@@ -4,6 +4,7 @@ from pydantic_ai import Agent
 
 from app.agents.base import get_model
 from app.agents.models import PromptSuggestion
+from app.core.config import settings
 
 _PROMPT_AGENT: Agent[None, PromptSuggestion] | None = None
 
@@ -13,7 +14,7 @@ def get_prompt_agent() -> Agent[None, PromptSuggestion]:
     global _PROMPT_AGENT
     if _PROMPT_AGENT is None:
         _PROMPT_AGENT = Agent(
-            model=get_model(),
+            model=get_model(settings.AGENT_MODEL_PROMPT),
             output_type=PromptSuggestion,
             system_prompt="""
 Du bist ein Experte für AI-Bildgenerierung von 3D-Asset-Charakteren.

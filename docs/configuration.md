@@ -29,6 +29,31 @@ Werte kommen aus der Shell-Umgebung, aus `.env` (API nutzt Pydantic Settings) od
 | `U2NET_HOME` | rembg-Modellcache (im Compose: `/app/storage/rembg_cache`) |
 | `UNIRIG_MODEL_PATH` / `UNIRIG_REPO_PATH` | UniRig lokal — siehe [UniRig lokal](unirig-local.md) |
 
+### Modell pro Agent wählen
+
+Bei direktem Start im Verzeichnis `api/` liest die API die dortige `.env`.
+Für Docker Compose die Werte in der `.env` im Projektstamm setzen.
+Alle Angaben sind optional. Beispiel mit den Standardwerten:
+
+```dotenv
+AGENT_MODEL_DEFAULT=claude-sonnet-5-6
+AGENT_MODEL_TAGGING=claude-haiku-4-5-20251001
+AGENT_MODEL_PROMPT=claude-haiku-4-5-20251001
+AGENT_MODEL_CHAT=
+AGENT_MODEL_QUALITY=
+AGENT_MODEL_WORKFLOW=
+```
+
+Chat, Qualitätsprüfung und Workflow-Empfehlungen verwenden ohne eigene
+Modell-ID `AGENT_MODEL_DEFAULT`. Tagging und Prompt-Verbesserung verwenden
+standardmäßig Haiku. Leere Werte stellen den jeweiligen Standard wieder her.
+Eine einzelne Modell-ID lässt sich z. B. mit
+`AGENT_MODEL_CHAT=claude-haiku-4-5-20251001` ändern.
+
+Die Agenten werden einmal pro Prozess angelegt. Nach Änderungen die API
+mit der neuen Umgebung starten bzw. den API-Container neu erstellen.
+Der Anthropic-Zugang muss die gewählten Modelle unterstützen.
+
 ### Weitere (direkt per `os.getenv` in Modulen)
 
 | Variable | Zweck |

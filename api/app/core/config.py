@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pydantic import field_validator
+from pydantic_core import PydanticUseDefault
 from pydantic_settings import BaseSettings
 
 
@@ -12,6 +13,12 @@ class Settings(BaseSettings):
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8", "extra": "ignore"}
 
     ANTHROPIC_API_KEY: str | None = None
+    AGENT_MODEL_DEFAULT: str = "claude-sonnet-5-6"
+    AGENT_MODEL_TAGGING: str = "claude-haiku-4-5-20251001"
+    AGENT_MODEL_PROMPT: str = "claude-haiku-4-5-20251001"
+    AGENT_MODEL_CHAT: str | None = None
+    AGENT_MODEL_QUALITY: str | None = None
+    AGENT_MODEL_WORKFLOW: str | None = None
 
     # API-Key-Authentifizierung: leer = kein Schutz (dev), gesetzt = Bearer-Auth erforderlich
     API_KEY: str | None = None
@@ -38,6 +45,23 @@ class Settings(BaseSettings):
     PROVIDER_MAX_RETRIES: int = 3
     # Basis-Wartezeit in Sekunden (verdoppelt sich pro Versuch)
     PROVIDER_RETRY_BACKOFF_S: float = 5.0
+
+    @field_validator(
+        "AGENT_MODEL_DEFAULT",
+        "AGENT_MODEL_TAGGING",
+        "AGENT_MODEL_PROMPT",
+        "AGENT_MODEL_CHAT",
+        "AGENT_MODEL_QUALITY",
+        "AGENT_MODEL_WORKFLOW",
+        mode="before",
+    )
+    @classmethod
+    def _model_name(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        if not value.strip():
+            raise PydanticUseDefault()
+        return value.strip()
 
     @field_validator("API_KEY", mode="before")
     @classmethod

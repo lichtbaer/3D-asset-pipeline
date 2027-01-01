@@ -4,6 +4,7 @@ from pydantic_ai import Agent
 
 from app.agents.base import get_model
 from app.agents.models import WorkflowRecommendation
+from app.core.config import settings
 
 _WORKFLOW_AGENT: Agent[None, WorkflowRecommendation] | None = None
 
@@ -13,7 +14,7 @@ def get_workflow_agent() -> Agent[None, WorkflowRecommendation]:
     global _WORKFLOW_AGENT
     if _WORKFLOW_AGENT is None:
         _WORKFLOW_AGENT = Agent(
-            model=get_model(),
+            model=get_model(settings.AGENT_MODEL_WORKFLOW),
             output_type=WorkflowRecommendation,
             system_prompt="""
 Du empfiehlst den optimalen nächsten Schritt in einer 3D-Asset-Pipeline.

@@ -4,6 +4,7 @@ from pydantic_ai import Agent
 
 from app.agents.base import get_model
 from app.agents.models import TagSuggestion
+from app.core.config import settings
 
 _TAGGING_AGENT: Agent[None, TagSuggestion] | None = None
 
@@ -13,7 +14,7 @@ def get_tagging_agent() -> Agent[None, TagSuggestion]:
     global _TAGGING_AGENT
     if _TAGGING_AGENT is None:
         _TAGGING_AGENT = Agent(
-            model=get_model(),
+            model=get_model(settings.AGENT_MODEL_TAGGING),
             output_type=TagSuggestion,
             system_prompt="""
 Du analysierst 3D-Asset-Metadaten und schlägst präzise, nützliche Tags vor.
